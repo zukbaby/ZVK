@@ -45,7 +45,7 @@ tbody tr:hover{background:#5a071022}
 .demo-note{padding:9px 13px;color:#bd999b;font-size:11px;letter-spacing:.7px;border-top:1px solid #4c0c12}
 .right .panel{margin-bottom:13px}
 .target{padding:14px}.target h3{margin:0 0 13px;color:#ff3340;font-size:18px}.target p{margin:7px 0;color:#bda5a5}.target b{color:#ff3440}
-.target .unknown{font-size:22px;font-weight:900;color:#ff2635}
+.target .unknown{font-size:22px;font-weight:900;color:#ff2635}\n.target input{width:100%;margin-top:13px;padding:12px 10px;background:#090102;border:1px solid #a51a26;color:#fff;font-size:14px;outline:none;border-radius:4px}\n.target input:focus{border-color:#ff3440;box-shadow:0 0 12px #ff001e55}\n.target .submit{width:100%;margin-top:9px;padding:12px 8px;background:linear-gradient(#700914,#240307);border:1px solid #ff3440;color:#ff6570;font-weight:1000;letter-spacing:1px;cursor:pointer}\n.target .result{display:none;margin-top:12px;padding:10px;border:1px solid #a51a26;background:#240307;color:#ff5260;font-size:12px;font-weight:900;text-align:center}
 .alert{padding:16px;text-align:center;color:#ff2635;font-weight:1000;font-size:23px;line-height:1.15;text-shadow:0 0 12px #ff001a}
 .alert .big{font-size:46px;display:block}
 .alert small{display:block;color:#bca5a5;font-size:11px;font-weight:500;margin-top:10px;text-shadow:none}
@@ -103,7 +103,7 @@ tbody tr:hover{background:#5a071022}
  <div class="demo-note">SAMPLE DATA — no real user accounts, identifiers, locations, or enforcement actions are connected.</div>
 </main>
 <aside class="right">
- <section class="panel target"><h3>⊕ CURRENT TARGET</h3><p>Username:</p><div class="unknown">NOT SELECTED</div><p>Reference: <b>— — — —</b></p><p>Account status: <b>NOT CONNECTED</b></p></section>
+ <section class="panel target"><h3>⊕ CURRENT TARGET</h3><p>Demo number (sample only):</p><div class="unknown" id="targetNumber">NOT SELECTED</div><input id="demoNumber" type="text" inputmode="tel" maxlength="24" placeholder="+1 555 0100" aria-label="Sample demo number"><button class="submit" id="submitDemo">SUBMIT DEMO</button><div class="result" id="demoResult" role="status" aria-live="polite">DEMO REQUEST RECEIVED — NO REAL BAN SENT</div><p>Reference: <b>DEMO ONLY</b></p><p>Account status: <b>NOT CONNECTED</b></p></section>
  <section class="panel alert"><span class="big">⚠</span>SECURITY<br>CONTROL<br><small>Visual interface only. No platform access.</small></section>
  <section class="panel"><div class="alert"><span class="big">☠</span>FEAR THE<br>INTERFACE</div><button class="action" id="runDemo">☠ RUN VISUAL DEMO</button></section>
 </aside>
@@ -122,7 +122,7 @@ document.querySelectorAll('nav button').forEach(button=>button.addEventListener(
  toast.textContent=button.dataset.tab==='settings'?'Display settings are coming soon.':'Showing '+button.textContent.trim()+'.';
  toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),1800);
 }));
-document.getElementById('runDemo').addEventListener('click',()=>{
+document.getElementById('submitDemo').addEventListener('click',()=>{\n const field=document.getElementById('demoNumber');\n const value=field.value.trim();\n if(!value){field.focus();toast.textContent='Enter a sample number for the visual demo.';toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),2200);return;}\n document.getElementById('targetNumber').textContent=value;\n document.getElementById('demoResult').style.display='block';\n toast.textContent='Demo request simulated — no account action taken.';toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),2400);\n});\ndocument.getElementById('runDemo').addEventListener('click',()=>{
  toast.textContent='Visual demo sequence complete — no account action taken.';
  toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),2400);
 });
