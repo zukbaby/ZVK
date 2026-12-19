@@ -4,36 +4,51 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#090609">
-<title>ZVKBANBOTPRO — Security Notice</title>
+<title>ZVKBANBOTPRO — Security Control</title>
 <style>
-:root{color-scheme:dark;--red:#ff2447;--line:#54202b}
+:root{color-scheme:dark;--red:#ff2447;--muted:#a98b95;--line:#54202b}
 *{box-sizing:border-box}
 html,body{min-height:100%;margin:0}
-body{min-height:100vh;background:radial-gradient(ellipse at 50% 18%,#4b0c1a 0%,#1b080e 32%,#08070a 72%);color:#f8f2f4;font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif;display:grid;place-items:center;padding:24px;overflow:hidden}
+body{min-height:100vh;background:radial-gradient(ellipse at 50% 12%,#4b0c1a 0%,#1b080e 34%,#08070a 76%);color:#f8f2f4;font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif;display:grid;place-items:center;padding:22px;overflow-x:hidden}
 body:before{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 3px,#ff17320a 4px 5px);opacity:.35}
 .glow{position:fixed;width:min(70vw,650px);height:min(70vw,650px);border-radius:50%;background:#c20c2a18;filter:blur(80px);pointer-events:none}
-main{position:relative;width:min(100%,720px);text-align:center;border:1px solid var(--line);background:linear-gradient(155deg,#170d12ed,#0b090df2);border-radius:22px;padding:clamp(28px,7vw,62px) clamp(20px,6vw,56px);box-shadow:0 24px 100px #000b,0 0 55px #a20d2b20}
+main{position:relative;width:min(100%,760px);text-align:center;border:1px solid var(--line);background:linear-gradient(155deg,#170d12ed,#0b090df2);border-radius:22px;padding:clamp(26px,6vw,58px) clamp(18px,5vw,52px);box-shadow:0 24px 100px #000b,0 0 55px #a20d2b20}
 .brand{display:flex;align-items:center;justify-content:center;gap:12px;font-weight:950;letter-spacing:.11em;font-size:clamp(17px,3vw,23px)}
 .mark{width:43px;height:43px;display:grid;place-items:center;border:1px solid #a62b43;border-radius:12px;background:linear-gradient(145deg,#681126,#190b11);color:#ff667c;font-size:22px}
 .sub{margin-top:5px;color:#9e7c87;font-size:10px;letter-spacing:.28em;font-weight:800}
-.rule{height:1px;background:linear-gradient(90deg,transparent,#7c2538,transparent);margin:34px 0}
-.symbol{width:66px;height:66px;margin:0 auto 24px;border:1px solid #9d2039;border-radius:50%;display:grid;place-items:center;color:#ff3858;font-size:30px;box-shadow:0 0 32px #e2183b35;animation:pulse 2.2s ease-in-out infinite}
-h1{margin:0;color:#ff3555;font-size:clamp(26px,6vw,48px);line-height:1.12;letter-spacing:-.04em;text-shadow:0 0 25px #ef173b45}
-.sim{display:inline-block;margin-top:22px;border:1px solid #633041;background:#28121b;color:#f5bdc9;border-radius:999px;padding:6px 12px;font-size:10px;letter-spacing:.16em;font-weight:900}
-footer{margin-top:34px;color:#8f7c84;font-size:11px;letter-spacing:.08em}
+.rule{height:1px;background:linear-gradient(90deg,transparent,#7c2538,transparent);margin:30px 0}
+.symbol{width:66px;height:66px;margin:0 auto 22px;border:1px solid #9d2039;border-radius:50%;display:grid;place-items:center;color:#ff3858;font-size:30px;box-shadow:0 0 32px #e2183b35;animation:pulse 2.2s ease-in-out infinite}
+h1{margin:0;color:#ff3555;font-size:clamp(27px,6vw,49px);line-height:1.1;letter-spacing:-.045em;text-shadow:0 0 25px #ef173b45}
+.lead{color:#c8aeb6;margin:16px auto 0;max-width:500px}
+.panel{margin:28px auto 0;max-width:520px;text-align:left;border:1px solid #42202a;background:#0b080b;border-radius:14px;padding:18px}
+.panel-head{display:flex;justify-content:space-between;gap:12px;color:#cbaab4;font-size:10px;letter-spacing:.16em;font-weight:900}
+.status{color:#ff5570}
+.track{height:6px;background:#29131b;border-radius:99px;overflow:hidden;margin:14px 0 16px}
+.fill{height:100%;width:0;background:linear-gradient(90deg,#9d1633,#ff4262);border-radius:99px;animation:scan 2.4s ease-out forwards}
+.logs{display:grid;gap:8px;color:#a98b95;font:12px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace}
+.logs span:before{content:"› ";color:#ff4562}
+.sim{display:inline-block;margin-top:24px;border:1px solid #633041;background:#28121b;color:#f5bdc9;border-radius:999px;padding:6px 12px;font-size:10px;letter-spacing:.16em;font-weight:900}
+footer{margin-top:26px;color:#8f7c84;font-size:11px;letter-spacing:.08em}
 @keyframes pulse{0%,100%{box-shadow:0 0 18px #e2183b25;transform:scale(1)}50%{box-shadow:0 0 38px #e2183b60;transform:scale(1.04)}}
-@media(prefers-reduced-motion:reduce){.symbol{animation:none}}
+@keyframes scan{to{width:100%}}
+@media(prefers-reduced-motion:reduce){.symbol,.fill{animation:none}.fill{width:100%}}
 </style>
 </head>
 <body>
-<div class="glow"></div>
+<div class="glow" aria-hidden="true"></div>
 <main aria-labelledby="warning">
   <div class="brand"><div class="mark">Z</div><div>ZVK<span style="color:#ff3555">BAN</span>BOTPRO<div class="sub">SECURITY CONTROL INTERFACE</div></div></div>
   <div class="rule"></div>
   <div class="symbol" aria-hidden="true">!</div>
-  <h1 id="warning">YOUR ID HAS SUCCESSFULLY BEEN TAKEN</h1>
-  <div class="sim">FICTIONAL PRANK SIMULATION</div>
-  <footer>ZVKBANBOTPRO · DEMONSTRATION SCREEN</footer>
+  <h1 id="warning">SECURITY SCAN COMPLETE</h1>
+  <p class="lead">ACCESS DENIED</p>
+  <section class="panel" aria-label="Visual scan demonstration">
+    <div class="panel-head"><span>VISUAL SYSTEM CHECK</span><span class="status">COMPLETE</span></div>
+    <div class="track" aria-hidden="true"><div class="fill"></div></div>
+    <div class="logs"><span>Interface initialized</span><span>Demo sequence completed</span><span>No account information accessed</span></div>
+  </section>
+  <div class="sim">FICTIONAL PRANK SIMULATION · NO REAL ACCOUNT ACTION</div>
+  <footer>ZVKBANBOTPRO · ENTERTAINMENT DEMO ONLY</footer>
 </main>
 </body>
 </html>
