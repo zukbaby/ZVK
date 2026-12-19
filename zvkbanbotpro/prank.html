@@ -3,52 +3,129 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#090609">
-<title>ZVKBANBOTPRO — Security Control</title>
+<meta name="theme-color" content="#090000">
+<title>ZVKBANBOTPRO — Control Room</title>
 <style>
-:root{color-scheme:dark;--red:#ff2447;--muted:#a98b95;--line:#54202b}
+:root{color-scheme:dark;--red:#ff1529;--hot:#ff3a43;--dim:#a78a8a;--line:#681016;--panel:#100304;--black:#050102}
 *{box-sizing:border-box}
-html,body{min-height:100%;margin:0}
-body{min-height:100vh;background:radial-gradient(ellipse at 50% 12%,#4b0c1a 0%,#1b080e 34%,#08070a 76%);color:#f8f2f4;font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif;display:grid;place-items:center;padding:22px;overflow-x:hidden}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 3px,#ff17320a 4px 5px);opacity:.35}
-.glow{position:fixed;width:min(70vw,650px);height:min(70vw,650px);border-radius:50%;background:#c20c2a18;filter:blur(80px);pointer-events:none}
-main{position:relative;width:min(100%,760px);text-align:center;border:1px solid var(--line);background:linear-gradient(155deg,#170d12ed,#0b090df2);border-radius:22px;padding:clamp(26px,6vw,58px) clamp(18px,5vw,52px);box-shadow:0 24px 100px #000b,0 0 55px #a20d2b20}
-.brand{display:flex;align-items:center;justify-content:center;gap:12px;font-weight:950;letter-spacing:.11em;font-size:clamp(17px,3vw,23px)}
-.mark{width:43px;height:43px;display:grid;place-items:center;border:1px solid #a62b43;border-radius:12px;background:linear-gradient(145deg,#681126,#190b11);color:#ff667c;font-size:22px}
-.sub{margin-top:5px;color:#9e7c87;font-size:10px;letter-spacing:.28em;font-weight:800}
-.rule{height:1px;background:linear-gradient(90deg,transparent,#7c2538,transparent);margin:30px 0}
-.symbol{width:66px;height:66px;margin:0 auto 22px;border:1px solid #9d2039;border-radius:50%;display:grid;place-items:center;color:#ff3858;font-size:30px;box-shadow:0 0 32px #e2183b35;animation:pulse 2.2s ease-in-out infinite}
-h1{margin:0;color:#ff3555;font-size:clamp(27px,6vw,49px);line-height:1.1;letter-spacing:-.045em;text-shadow:0 0 25px #ef173b45}
-.lead{color:#c8aeb6;margin:16px auto 0;max-width:500px}
-.panel{margin:28px auto 0;max-width:520px;text-align:left;border:1px solid #42202a;background:#0b080b;border-radius:14px;padding:18px}
-.panel-head{display:flex;justify-content:space-between;gap:12px;color:#cbaab4;font-size:10px;letter-spacing:.16em;font-weight:900}
-.status{color:#ff5570}
-.track{height:6px;background:#29131b;border-radius:99px;overflow:hidden;margin:14px 0 16px}
-.fill{height:100%;width:0;background:linear-gradient(90deg,#9d1633,#ff4262);border-radius:99px;animation:scan 2.4s ease-out forwards}
-.logs{display:grid;gap:8px;color:#a98b95;font:12px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace}
-.logs span:before{content:"› ";color:#ff4562}
-.sim{display:inline-block;margin-top:24px;border:1px solid #633041;background:#28121b;color:#f5bdc9;border-radius:999px;padding:6px 12px;font-size:10px;letter-spacing:.16em;font-weight:900}
-footer{margin-top:26px;color:#8f7c84;font-size:11px;letter-spacing:.08em}
-@keyframes pulse{0%,100%{box-shadow:0 0 18px #e2183b25;transform:scale(1)}50%{box-shadow:0 0 38px #e2183b60;transform:scale(1.04)}}
-@keyframes scan{to{width:100%}}
-@media(prefers-reduced-motion:reduce){.symbol,.fill{animation:none}.fill{width:100%}}
+html,body{margin:0;min-height:100%;background:#050102;color:#f5e9e9;font-family:Arial,Helvetica,sans-serif}
+body{min-height:100vh;background:radial-gradient(ellipse at 50% 30%,#5c080c 0,#210306 36%,#050102 78%);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;background:repeating-linear-gradient(0deg,transparent 0 3px,#ff0010 4px,transparent 5px),radial-gradient(ellipse at 50% 0,#ff001b55,transparent 55%)}
+header{height:54px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;border-bottom:1px solid #a20b17;background:#080102eF;position:relative;z-index:2}
+.brand-mini{font-weight:1000;font-size:23px;letter-spacing:2px;color:#ff1728;text-shadow:0 0 14px #ff001a}
+.admin{color:#ff3440;font-weight:900;letter-spacing:1px}
+.shell{max-width:1600px;margin:auto;padding:18px;position:relative}
+.mast{position:relative;text-align:center;min-height:230px;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;border-bottom:1px solid #7a1018}
+.skull-wall{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-around;font-size:clamp(48px,8vw,105px);opacity:.22;filter:drop-shadow(0 0 15px red);pointer-events:none}
+.crown{font-size:55px;color:#ed1727;text-shadow:0 0 20px red;line-height:1}
+h1{position:relative;margin:2px 0 0;font-size:clamp(38px,7vw,88px);font-weight:1000;font-style:italic;letter-spacing:-4px;color:#f4d9d9;text-shadow:3px 4px 0 #7e0008,0 0 24px #ff001e;transform:skew(-5deg)}
+h1 span{color:#ed101e}
+.tagline{position:relative;margin:3px 0;color:#ff4751;letter-spacing:clamp(4px,1.2vw,13px);font-weight:900;font-size:clamp(10px,1.5vw,17px)}
+.motto{position:relative;color:#ff1c2c;font-size:clamp(17px,2.4vw,28px);font-weight:1000;font-style:italic;text-shadow:0 0 12px red}
+.layout{display:grid;grid-template-columns:220px minmax(0,1fr) 270px;gap:14px;margin-top:14px}
+.panel{background:linear-gradient(150deg,#1b0507ed,#080102f5);border:1px solid #a30c19;box-shadow:0 0 17px #e0001833,inset 0 0 22px #72000b22;border-radius:8px;overflow:hidden}
+.profile{padding:13px;display:flex;gap:12px;align-items:center}
+.avatar{width:68px;height:68px;display:grid;place-items:center;background:radial-gradient(circle,#8b0c15,#160204 70%);border:2px solid #a90d1a;border-radius:5px;font-size:43px;text-shadow:0 0 18px red}
+.owner{font-weight:900;font-size:20px}.owner small{display:block;color:#b89b9b;font-size:12px;font-weight:400}
+.online{padding:10px 14px;border-top:1px solid #591019;color:#ff3540;font-weight:bold}.online b{color:#29f45c}
+nav{padding:6px}
+nav button{width:100%;border:0;border-bottom:1px solid #4b0c12;background:transparent;color:#c6aeb0;text-align:left;padding:12px 10px;font-size:14px;cursor:pointer}
+nav button:hover,nav button.active{background:linear-gradient(90deg,#9e0715,#39050a);color:white;box-shadow:inset 3px 0 #ff2938}
+nav button span{display:inline-block;width:32px;font-size:20px;color:#ff2434}
+.stat{margin-top:12px;text-align:center;padding:14px 8px}.stat label{display:block;color:#ff303d;font-weight:900}.stat strong{display:block;color:#ff3440;font-size:30px;text-shadow:0 0 12px #ff001e}.stat small{color:#aaa}
+.center{min-width:0}
+.section-title{display:flex;align-items:center;justify-content:space-between;padding:13px 16px;border-bottom:1px solid #8a101a;color:#ff3440;font-size:clamp(17px,2vw,27px);font-weight:1000;font-style:italic}
+.live{font-style:normal;font-size:12px;letter-spacing:1px}.live i{display:inline-block;width:9px;height:9px;background:#ff1d2c;border-radius:50%;box-shadow:0 0 12px red;margin-right:6px}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:610px;font-size:13px}
+th{color:#ff3641;background:#180306;text-align:left;padding:10px 9px;border-bottom:1px solid #9e111d}
+td{padding:9px;border-bottom:1px solid #451017;color:#d9c8c8}
+tbody tr:hover{background:#5a071022}
+.num{color:#ff3945;font-weight:bold}
+.demo-note{padding:9px 13px;color:#bd999b;font-size:11px;letter-spacing:.7px;border-top:1px solid #4c0c12}
+.right .panel{margin-bottom:13px}
+.target{padding:14px}.target h3{margin:0 0 13px;color:#ff3340;font-size:18px}.target p{margin:7px 0;color:#bda5a5}.target b{color:#ff3440}
+.target .unknown{font-size:22px;font-weight:900;color:#ff2635}
+.alert{padding:16px;text-align:center;color:#ff2635;font-weight:1000;font-size:23px;line-height:1.15;text-shadow:0 0 12px #ff001a}
+.alert .big{font-size:46px;display:block}
+.alert small{display:block;color:#bca5a5;font-size:11px;font-weight:500;margin-top:10px;text-shadow:none}
+.action{display:block;margin:0 14px 14px;width:calc(100% - 28px);padding:14px 8px;border:2px solid #ff3440;background:linear-gradient(#4c060c,#190205);box-shadow:0 0 17px #ff001c55;color:#ff5962;font-size:18px;font-weight:1000;font-style:italic;cursor:pointer}
+.action:hover{background:#7b0711;color:white}
+.footerline{margin-top:14px;display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 16px;color:#ff2635;font-size:clamp(13px,2vw,22px);font-weight:1000;font-style:italic}
+.footerline small{display:block;color:#bb8d91;font-size:10px;font-style:normal;font-weight:500;margin-top:4px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#210307;border:1px solid #ff3440;color:#fff;padding:12px 18px;box-shadow:0 0 24px #ff001e77;transition:.2s;z-index:5}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:1050px){.layout{grid-template-columns:190px minmax(0,1fr)}.right{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.right .panel{margin:0}.right .action{align-self:start}}
+@media(max-width:680px){header{padding:0 12px}.shell{padding:9px}.mast{min-height:175px}h1{letter-spacing:-2px}.layout{display:flex;flex-direction:column}.left{display:grid;grid-template-columns:1fr 1fr;gap:8px}.left .profile,.left nav{grid-column:1/-1}.stat{margin:0}.right{display:flex;flex-direction:column}.right .action{margin-top:-4px}.footerline{flex-direction:column;text-align:center}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div class="glow" aria-hidden="true"></div>
-<main aria-labelledby="warning">
-  <div class="brand"><div class="mark">Z</div><div>ZVK<span style="color:#ff3555">BAN</span>BOTPRO<div class="sub">SECURITY CONTROL INTERFACE</div></div></div>
-  <div class="rule"></div>
-  <div class="symbol" aria-hidden="true">!</div>
-  <h1 id="warning">SECURITY SCAN COMPLETE</h1>
-  <p class="lead">ACCESS DENIED</p>
-  <section class="panel" aria-label="Visual scan demonstration">
-    <div class="panel-head"><span>VISUAL SYSTEM CHECK</span><span class="status">COMPLETE</span></div>
-    <div class="track" aria-hidden="true"><div class="fill"></div></div>
-    <div class="logs"><span>Interface initialized</span><span>Demo sequence completed</span><span>No account information accessed</span></div>
-  </section>
-  <div class="sim">FICTIONAL PRANK SIMULATION · NO REAL ACCOUNT ACTION</div>
-  <footer>ZVKBANBOTPRO · ENTERTAINMENT DEMO ONLY</footer>
+<header><div class="brand-mini">☠ ZVK BANBOTPRO</div><div class="admin">♛ CONTROL ROOM</div></header>
+<div class="shell">
+<section class="mast">
+ <div class="skull-wall" aria-hidden="true"><span>☠</span><span>⛓</span><span>☠</span><span>⛓</span><span>☠</span></div>
+ <div class="crown">♛</div><h1>ZVK<span>BAN</span>BOTPRO</h1>
+ <div class="tagline">THE ULTIMATE SECURITY CONTROL INTERFACE</div>
+ <div class="motto">SYSTEM WATCHES EVERYTHING...</div>
+</section>
+<div class="layout">
+<aside class="left">
+ <section class="panel">
+  <div class="profile"><div class="avatar">☠</div><div class="owner">ZVK <span style="color:#ff2635">♛</span><small>Owner</small></div></div>
+  <div class="online">Interface status: <b>ONLINE ●</b></div>
+  <nav aria-label="Dashboard navigation">
+   <button class="active" data-tab="records"><span>☠</span>Demo Records</button>
+   <button data-tab="history"><span>◷</span>Activity History</button>
+   <button data-tab="logs"><span>◎</span>System Logs</button>
+   <button data-tab="settings"><span>⚙</span>Settings</button>
+   <button data-tab="about"><span>ⓘ</span>About</button>
+  </nav>
+ </section>
+ <section class="panel stat"><label>DEMO ENTRIES</label><strong>10</strong><small>Illustrative records only</small></section>
+ <section class="panel stat"><label>INTERFACE STATUS</label><strong style="color:#31e95b;font-size:21px">ACTIVE</strong><small>Visual dashboard</small></section>
+</aside>
+<main class="center panel">
+ <div class="section-title"><span id="sectionHeading">☠ DEMO ACTIVITY RECORDS</span><span class="live"><i></i>LIVE INTERFACE</span></div>
+ <div class="table-wrap"><table><thead><tr><th>#</th><th>DEMO USER</th><th>REFERENCE</th><th>REGION</th><th>EXAMPLE EVENT</th><th>TIME</th></tr></thead>
+ <tbody id="records">
+ <tr><td class="num">01</td><td>CrimsonGhost</td><td>DEMO-001</td><td>Sample A</td><td>Review example</td><td>--:--</td></tr>
+ <tr><td class="num">02</td><td>NightRaven</td><td>DEMO-002</td><td>Sample B</td><td>Report example</td><td>--:--</td></tr>
+ <tr><td class="num">03</td><td>ShadowByte</td><td>DEMO-003</td><td>Sample C</td><td>Review example</td><td>--:--</td></tr>
+ <tr><td class="num">04</td><td>RedPhantom</td><td>DEMO-004</td><td>Sample D</td><td>Report example</td><td>--:--</td></tr>
+ <tr><td class="num">05</td><td>VoidWalker</td><td>DEMO-005</td><td>Sample E</td><td>Review example</td><td>--:--</td></tr>
+ <tr><td class="num">06</td><td>DarkNova</td><td>DEMO-006</td><td>Sample F</td><td>Report example</td><td>--:--</td></tr>
+ <tr><td class="num">07</td><td>GhostMode</td><td>DEMO-007</td><td>Sample G</td><td>Review example</td><td>--:--</td></tr>
+ <tr><td class="num">08</td><td>FrostVex</td><td>DEMO-008</td><td>Sample H</td><td>Report example</td><td>--:--</td></tr>
+ <tr><td class="num">09</td><td>HexStorm</td><td>DEMO-009</td><td>Sample I</td><td>Review example</td><td>--:--</td></tr>
+ <tr><td class="num">10</td><td>ScarletZero</td><td>DEMO-010</td><td>Sample J</td><td>Report example</td><td>--:--</td></tr>
+ </tbody></table></div>
+ <div class="demo-note">SAMPLE DATA — no real user accounts, identifiers, locations, or enforcement actions are connected.</div>
 </main>
+<aside class="right">
+ <section class="panel target"><h3>⊕ CURRENT TARGET</h3><p>Username:</p><div class="unknown">NOT SELECTED</div><p>Reference: <b>— — — —</b></p><p>Account status: <b>NOT CONNECTED</b></p></section>
+ <section class="panel alert"><span class="big">⚠</span>SECURITY<br>CONTROL<br><small>Visual interface only. No platform access.</small></section>
+ <section class="panel"><div class="alert"><span class="big">☠</span>FEAR THE<br>INTERFACE</div><button class="action" id="runDemo">☠ RUN VISUAL DEMO</button></section>
+</aside>
+</div>
+<section class="panel footerline"><div>☠ NO MERCY...<small>ZVKBANBOTPRO CONTROL ROOM</small></div><div>⚠ VISUAL DEMO ONLY ⚠<small>No real accounts are accessed or banned.</small></div><div>...FEAR THE SYSTEM ☠</div></section>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite">Visual demo sequence complete.</div>
+<script>
+const heading=document.getElementById('sectionHeading');
+const toast=document.getElementById('toast');
+document.querySelectorAll('nav button').forEach(button=>button.addEventListener('click',()=>{
+ document.querySelectorAll('nav button').forEach(item=>item.classList.remove('active'));
+ button.classList.add('active');
+ const names={records:'☠ DEMO ACTIVITY RECORDS',history:'◷ ACTIVITY HISTORY',logs:'◎ SYSTEM LOGS',settings:'⚙ INTERFACE SETTINGS',about:'ⓘ ABOUT ZVKBANBOTPRO'};
+ heading.textContent=names[button.dataset.tab];
+ toast.textContent=button.dataset.tab==='settings'?'Display settings are coming soon.':'Showing '+button.textContent.trim()+'.';
+ toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),1800);
+}));
+document.getElementById('runDemo').addEventListener('click',()=>{
+ toast.textContent='Visual demo sequence complete — no account action taken.';
+ toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),2400);
+});
+</script>
 </body>
 </html>
