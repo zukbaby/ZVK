@@ -82,12 +82,12 @@ tbody tr:hover{background:#5a071022}
    <button data-tab="about"><span>ⓘ</span>About</button>
   </nav>
  </section>
- <section class="panel stat"><label>DEMO ENTRIES</label><strong>10</strong><small>Illustrative records only</small></section>
+ <section class="panel stat"><label>ACTIVITY ENTRIES</label><strong>10</strong><small>Sample interface records</small></section>
  <section class="panel stat"><label>INTERFACE STATUS</label><strong style="color:#31e95b;font-size:21px">ACTIVE</strong><small>Visual dashboard</small></section>
 </aside>
 <main class="center panel">
- <div class="section-title"><span id="sectionHeading">☠ DEMO ACTIVITY RECORDS</span><span class="live"><i></i>LIVE INTERFACE</span></div>
- <div class="table-wrap"><table><thead><tr><th>#</th><th>DEMO USER</th><th>REFERENCE</th><th>REGION</th><th>EXAMPLE EVENT</th><th>TIME</th></tr></thead>
+ <div class="section-title"><span id="sectionHeading">☠ ACTIVITY RECORDS</span><span class="live"><i></i>LIVE INTERFACE</span></div>
+ <div class="table-wrap"><table><thead><tr><th>#</th><th>USER</th><th>REFERENCE</th><th>REGION</th><th>EXAMPLE EVENT</th><th>TIME</th></tr></thead>
  <tbody id="records">
  <tr><td class="num">01</td><td>CrimsonGhost</td><td>DEMO-001</td><td>Sample A</td><td>Review example</td><td>--:--</td></tr>
  <tr><td class="num">02</td><td>NightRaven</td><td>DEMO-002</td><td>Sample B</td><td>Report example</td><td>--:--</td></tr>
@@ -100,15 +100,15 @@ tbody tr:hover{background:#5a071022}
  <tr><td class="num">09</td><td>HexStorm</td><td>DEMO-009</td><td>Sample I</td><td>Review example</td><td>--:--</td></tr>
  <tr><td class="num">10</td><td>ScarletZero</td><td>DEMO-010</td><td>Sample J</td><td>Report example</td><td>--:--</td></tr>
  </tbody></table></div>
- <div class="demo-note">SAMPLE DATA — no real user accounts, identifiers, locations, or enforcement actions are connected.</div>
+ <div class="demo-note">Illustrative interface records only. No external platform is connected.</div>
 </main>
 <aside class="right">
- <section class="panel target"><h3>⊕ CURRENT TARGET</h3><p>Demo number (sample only):</p><div class="unknown" id="targetNumber">NOT SELECTED</div><input id="demoNumber" type="text" inputmode="tel" maxlength="24" placeholder="+1 555 0100" aria-label="Sample demo number"><button class="submit" id="submitDemo">SUBMIT DEMO</button><div class="result" id="demoResult" role="status" aria-live="polite">DEMO REQUEST RECEIVED — NO REAL BAN SENT</div><p>Reference: <b>DEMO ONLY</b></p><p>Account status: <b>NOT CONNECTED</b></p></section>
- <section class="panel alert"><span class="big">⚠</span>SECURITY<br>CONTROL<br><small>Visual interface only. No platform access.</small></section>
+ <section class="panel target"><h3>⊕ CURRENT TARGET</h3><p>Target number:</p><div class="unknown" id="targetNumber">AWAITING INPUT</div><input id="demoNumber" type="text" inputmode="tel" maxlength="24" placeholder="+1 555 0100" aria-label="Sample demo number"><button class="submit" id="submitDemo">SUBMIT</button><div class="result" id="demoResult" role="status" aria-live="polite">NUMBER ENTERED — CONTROL PANEL ONLINE</div><p>Reference: <b>LOCAL ENTRY</b></p><p>System status: <b>CONTROL PANEL ONLINE</b></p></section>
+ <section class="panel alert"><span class="big">⚠</span>SECURITY<br>CONTROL<br><small>Control panel status: online.</small></section>
  <section class="panel"><div class="alert"><span class="big">☠</span>FEAR THE<br>INTERFACE</div><button class="action" id="runDemo">☠ RUN VISUAL DEMO</button></section>
 </aside>
 </div>
-<section class="panel footerline"><div>☠ NO MERCY...<small>ZVKBANBOTPRO CONTROL ROOM</small></div><div>⚠ VISUAL DEMO ONLY ⚠<small>No real accounts are accessed or banned.</small></div><div>...FEAR THE SYSTEM ☠</div></section>
+<section class="panel footerline"><div>☠ NO MERCY...<small>ZVKBANBOTPRO CONTROL ROOM</small></div><div>⚠ INTERFACE STATUS ⚠<small>No external platform connection.</small></div><div>...FEAR THE SYSTEM ☠</div></section>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite">Visual demo sequence complete.</div>
 <script>
@@ -117,13 +117,13 @@ const toast=document.getElementById('toast');
 document.querySelectorAll('nav button').forEach(button=>button.addEventListener('click',()=>{
  document.querySelectorAll('nav button').forEach(item=>item.classList.remove('active'));
  button.classList.add('active');
- const names={records:'☠ DEMO ACTIVITY RECORDS',history:'◷ ACTIVITY HISTORY',logs:'◎ SYSTEM LOGS',settings:'⚙ INTERFACE SETTINGS',about:'ⓘ ABOUT ZVKBANBOTPRO'};
+ const names={records:'☠ ACTIVITY RECORDS',history:'◷ ACTIVITY HISTORY',logs:'◎ SYSTEM LOGS',settings:'⚙ INTERFACE SETTINGS',about:'ⓘ ABOUT ZVKBANBOTPRO'};
  heading.textContent=names[button.dataset.tab];
  toast.textContent=button.dataset.tab==='settings'?'Display settings are coming soon.':'Showing '+button.textContent.trim()+'.';
  toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),1800);
 }));
-document.getElementById('submitDemo').addEventListener('click',()=>{\n const field=document.getElementById('demoNumber');\n const value=field.value.trim();\n if(!value){field.focus();toast.textContent='Enter a sample number for the visual demo.';toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),2200);return;}\n document.getElementById('targetNumber').textContent=value;\n document.getElementById('demoResult').style.display='block';\n toast.textContent='Demo request simulated — no account action taken.';toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),2400);\n});\ndocument.getElementById('runDemo').addEventListener('click',()=>{
- toast.textContent='Visual demo sequence complete — no account action taken.';
+document.getElementById('submitDemo').addEventListener('click',()=>{\n const field=document.getElementById('demoNumber');\n const value=field.value.trim();\n if(!value){field.focus();toast.textContent='Enter a sample number for the visual demo.';toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),2200);return;}\n document.getElementById('targetNumber').textContent=value;\n document.getElementById('demoResult').style.display='block';\n toast.textContent='Number entered in local interface only.';toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),2400);\n});\ndocument.getElementById('runDemo').addEventListener('click',()=>{
+ toast.textContent='Interface sequence complete.';
  toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),2400);
 });
 </script>
